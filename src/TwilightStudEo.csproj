@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="local.props" Condition="Exists('local.props')" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Twilight Stud-E-o</AssemblyName>
+    <RootNamespace>TwilightStudEo</RootNamespace>
+    <Product>E-Dustries Twilight Stud-E-o</Product>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>../assets/twilight-stud-e-o.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <!-- OpenKH's Apps folder: `dotnet publish src -c Release -o app -p:Apps=C:/OpenKH/Apps`, or put it in src/local.props -->
+    <DefineConstants Condition="Exists('LocalTest.cs')">$(DefineConstants);LOCAL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the combine code that passed the patcher tests, shared, not copied -->
+    <Compile Include="../tools/combine/Project.cs" Link="Project.cs" />
+    <Reference Include="$(Apps)/OpenKh.Patcher.dll" Private="false" />
+    <Reference Include="$(Apps)/OpenKh.Kh2.dll" Private="false" />
+    <Reference Include="$(Apps)/OpenKh.Common.dll" Private="false" />
+    <Reference Include="$(Apps)/LibGit2Sharp.dll" Private="false" />
+  </ItemGroup>
+</Project>

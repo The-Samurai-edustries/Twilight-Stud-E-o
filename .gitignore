@@ -1,0 +1,9 @@
+app/
+backups/
+packages/
+friend zips/
+studio-settings.json
+local.props
+*.log
+obj/
+bin/
